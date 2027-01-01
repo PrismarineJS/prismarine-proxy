@@ -30,6 +30,12 @@ class InstantConnectProxy extends EventEmitter {
   }
 
   onLogin (toClient) {
+    const loginOptions = this.options.loginHandler ? this.options.loginHandler(toClient) : undefined
+    if (loginOptions === null || loginOptions === false) {
+      toClient.end('Login rejected')
+      return
+    }
+
     // until the proxyClient logs in, lets send a login packet
     const mcData = mcDataLoader(toClient.version)
     const mcVersion = mcData.version.minecraftVersion
@@ -39,7 +45,7 @@ class InstantConnectProxy extends EventEmitter {
     const toServer = createClient({
       ...this.options.clientOptions,
       keepAlive: false,
-      ...this.options.loginHandler(toClient)
+      ...loginOptions
     })
 
     this.toServerClients.set(toClient.id, toServer)

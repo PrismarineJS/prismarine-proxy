@@ -6,7 +6,7 @@ interface MinecraftLogin {
     auth?: 'mojang' | 'microsoft';
 }
 interface ServerOptions {
-    loginHandler: (client: Client) => MinecraftLogin;
+    loginHandler: (client: ServerClient) => MinecraftLogin | null | false | undefined;
     serverOptions?: protocolServerOptions;
     clientOptions?: Partial<protocolClientOptions>;
 }
@@ -23,7 +23,7 @@ declare class InstantConnectProxy extends ProxyHandler_base {
     toServerClients: Map<number, Client>;
     constructor(options: ServerOptions);
     onLogin(toClient: ServerClient): void;
-    clientEnd(client: ServerClient): void;
+    endClient(client: ServerClient): void;
     clientIsOnline(client: ServerClient): boolean;
 }
 
